@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Agents | Prime Properties</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #e74c3c;
+            margin: 15px auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .btn-outline:hover {
+            background-color: #e74c3c;
+            color: #fff;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 15px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+        }
+
+        .logo h1 span {
+            color: #e74c3c;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: #e74c3c;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: #e74c3c;
+            bottom: -5px;
+            left: 0;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #2c3e50;
+        }
+
+        /* Agents Hero Section */
+        .agents-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            margin-top: 80px;
+        }
+
+        .agents-hero .container {
+            width: 100%;
+        }
+
+        .agents-hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .agents-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Agents Grid */
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .agent-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .agent-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .agent-image {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .agent-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .agent-card:hover .agent-image img {
+            transform: scale(1.05);
+        }
+
+        .agent-details {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .agent-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .agent-title {
+            display: block;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .agent-contact {
+            margin-bottom: 20px;
+        }
+
+        .agent-contact span {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+        }
+
+        .agent-contact i {
+            margin-right: 8px;
+            color: #e74c3c;
+        }
+
+        .agent-social {
+            margin-bottom: 20px;
+        }
+
+        .agent-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: #2c3e50;
+            color: #fff;
+            border-radius: 50%;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .agent-social a:hover {
+            background-color: #e74c3c;
+            transform: translateY(-3px);
+        }
+
+        /* Join Team Section */
+        .join-team {
+            background-color: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .join-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .join-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .join-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #ecf0f1;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 60px 0 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+            color: #bdc3c7;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #e74c3c;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .agents-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: #fff;
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+                padding: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .agents-hero h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .agents-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .agents-hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Prime<span>Properties</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="listings.html">Listings</a></li>
+                    <li><a href="agents.html" class="active">Agents</a></li>
+                    <li><a href="contacy.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="agents-hero">
+        <div class="container">
+            <h2>Meet Our Expert Agents</h2>
+            <p>Our team of experienced professionals is ready to help you with all your real estate needs</p>
+        </div>
+    </section>
+
+    <section class="agents-list">
+        <div class="container">
+            <h2 class="section-title">Our Agents</h2>
+            <div class="agents-grid">
+                <div class="agent-card">
+                    <div class="agent-image">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah Johnson">
+                    </div>
+                    <div class="agent-details">
+                        <h3>Sarah Johnson</h3>
+                        <span class="agent-title">Senior Agent</span>
+                        <div class="agent-contact">
+                            <span><i class="fas fa-phone"></i> (310) 555-1234</span>
+                            <span><i class="fas fa-envelope"></i> sarah@primeproperties.com</span>
+                        </div>
+                        <div class="agent-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-outline">View Listings</a>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <div class="agent-image">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+                    </div>
+                    <div class="agent-details">
+                        <h3>Michael Chen</h3>
+                        <span class="agent-title">Investment Specialist</span>
+                        <div class="agent-contact">
+                            <span><i class="fas fa-phone"></i> (310) 555-5678</span>
+                            <span><i class="fas fa-envelope"></i> michael@primeproperties.com</span>
+                        </div>
+                        <div class="agent-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-outline">View Listings</a>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <div class="agent-image">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emily Rodriguez">
+                    </div>
+                    <div class="agent-details">
+                        <h3>Emily Rodriguez</h3>
+                        <span class="agent-title">First-Time Buyer Specialist</span>
+                        <div class="agent-contact">
+                            <span><i class="fas fa-phone"></i> (310) 555-9012</span>
+                            <span><i class="fas fa-envelope"></i> emily@primeproperties.com</span>
+                        </div>
+                        <div class="agent-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-outline">View Listings</a>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <div class="agent-image">
+                        <img src="https://randomuser.me/api/portraits/men/55.jpg" alt="Robert Garcia">
+                    </div>
+                    <div class="agent-details">
+                        <h3>Robert Garcia</h3>
+                        <span class="agent-title">Land Specialist</span>
+                        <div class="agent-contact">
+                            <span><i class="fas fa-phone"></i> (310) 555-2345</span>
+                            <span><i class="fas fa-envelope"></i> robert@primeproperties.com</span>
+                        </div>
+                        <div class="agent-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-outline">View Listings</a>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <div class="agent-image">
+                        <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Lisa Thompson">
+                    </div>
+                    <div class="agent-details">
+                        <h3>Lisa Thompson</h3>
+                        <span class="agent-title">Luxury Home Specialist</span>
+                        <div class="agent-contact">
+                            <span><i class="fas fa-phone"></i> (310) 555-7890</span>
+                            <span><i class="fas fa-envelope"></i> lisa@primeproperties.com</span>
+                        </div>
+                        <div class="agent-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-outline">View Listings</a>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <div class="agent-image">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="David Wilson">
+                    </div>
+                    <div class="agent-details">
+                        <h3>David Wilson</h3>
+                        <span class="agent-title">Urban Living Specialist</span>
+                        <div class="agent-contact">
+                            <span><i class="fas fa-phone"></i> (310) 555-3456</span>
+                            <span><i class="fas fa-envelope"></i> david@primeproperties.com</span>
+                        </div>
+                        <div class="agent-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                        <a href="#" class="btn btn-outline">View Listings</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="join-team">
+        <div class="container">
+            <div class="join-content">
+                <h2>Join Our Team</h2>
+                <p>Are you a passionate real estate professional looking to join a top-performing team? We're always
+                    looking for talented agents to join our growing family.</p>
+                <a href="contacy.html" class="btn">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Prime Properties</h3>
+                    <p>Your trusted partner in luxury real estate. We connect buyers with their dream homes and help
+                        sellers achieve optimal results.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="listings.html">Properties</a></li>
+                        <li><a href="agents.html">Agents</a></li>
+                        <li><a href="contacy.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>123 Luxury Avenue, Beverly Hills, CA 90210</p>
+                    <p>(310) 555-1234</p>
+                    <p>info@primeproperties.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Prime Properties. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const nav = document.querySelector('nav ul');
+            
+            mobileMenu.addEventListener('click', function() {
+                nav.classList.toggle('show');
+            });
+            
+            // Close mobile menu when clicking on links
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    nav.classList.remove('show');
+                });
+            });
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

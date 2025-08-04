@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Listings | Prime Properties</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Prime<span>Properties</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="listings.html" class="active">Listings</a></li>
+                    <li><a href="agents.html">Agents</a></li>
+                    <li><a href="contacy.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="search-bar">
+        <div class="container">
+            <form id="property-search">
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="City, Neighborhood, or ZIP">
+                </div>
+                <div class="form-group">
+                    <label for="type">Property Type</label>
+                    <select id="type">
+                        <option value="">Any Type</option>
+                        <option value="house">House</option>
+                        <option value="apartment">Apartment</option>
+                        <option value="condo">Condo</option>
+                        <option value="land">Land</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="price">Price Range</label>
+                    <select id="price">
+                        <option value="">Any Price</option>
+                        <option value="0-500000">Up to $500,000</option>
+                        <option value="500000-1000000">$500,000 - $1,000,000</option>
+                        <option value="1000000-2000000">$1M - $2M</option>
+                        <option value="2000000-5000000">$2M - $5M</option>
+                        <option value="5000000+">$5M+</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bedrooms">Bedrooms</label>
+                    <select id="bedrooms">
+                        <option value="">Any</option>
+                        <option value="1">1+</option>
+                        <option value="2">2+</option>
+                        <option value="3">3+</option>
+                        <option value="4">4+</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Search</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="featured-listings">
+        <div class="container">
+            <h2 class="section-title">Available Properties</h2>
+            <div class="listings-grid">
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                            alt="Luxury Villa">
+                        <span class="listing-badge">For Sale</span>
+                    </div>
+                    <div class="listing-details">
+                        <div class="listing-price">$2,500,000</div>
+                        <h3 class="listing-address">123 Coastal Drive, Malibu, CA</h3>
+                        <div class="listing-features">
+                            <div class="feature">
+                                <i class="fas fa-bed"></i>
+                                <span>4 BR</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-bath"></i>
+                                <span>3.5 BA</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>3,200 sqft</span>
+                            </div>
+                        </div>
+                        <a href="property.html" class="btn btn-outline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                            alt="Downtown Condo">
+                        <span class="listing-badge">For Sale</span>
+                    </div>
+                    <div class="listing-details">
+                        <div class="listing-price">$1,200,000</div>
+                        <h3 class="listing-address">456 Urban Avenue, Los Angeles, CA</h3>
+                        <div class="listing-features">
+                            <div class="feature">
+                                <i class="fas fa-bed"></i>
+                                <span>2 BR</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-bath"></i>
+                                <span>2 BA</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>1,800 sqft</span>
+                            </div>
+                        </div>
+                        <a href="property.html" class="btn btn-outline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                            alt="Family Home">
+                        <span class="listing-badge">For Sale</span>
+                    </div>
+                    <div class="listing-details">
+                        <div class="listing-price">$3,200,000</div>
+                        <h3 class="listing-address">789 Suburban Lane, Beverly Hills, CA</h3>
+                        <div class="listing-features">
+                            <div class="feature">
+                                <i class="fas fa-bed"></i>
+                                <span>5 BR</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-bath"></i>
+                                <span>4.5 BA</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>4,500 sqft</span>
+                            </div>
+                        </div>
+                        <a href="property.html" class="btn btn-outline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                            alt="Studio Apartment">
+                        <span class="listing-badge">For Sale</span>
+                    </div>
+                    <div class="listing-details">
+                        <div class="listing-price">$450,000</div>
+                        <h3 class="listing-address">321 Arts District, Los Angeles, CA</h3>
+                        <div class="listing-features">
+                            <div class="feature">
+                                <i class="fas fa-bed"></i>
+                                <span>1 BR</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-bath"></i>
+                                <span>1 BA</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>750 sqft</span>
+                            </div>
+                        </div>
+                        <a href="property.html" class="btn btn-outline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                            alt="Vacation Home">
+                        <span class="listing-badge">For Sale</span>
+                    </div>
+                    <div class="listing-details">
+                        <div class="listing-price">$3,800,000</div>
+                        <h3 class="listing-address">101 Shoreline Road, Santa Monica, CA</h3>
+                        <div class="listing-features">
+                            <div class="feature">
+                                <i class="fas fa-bed"></i>
+                                <span>3 BR</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-bath"></i>
+                                <span>3 BA</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>2,800 sqft</span>
+                            </div>
+                        </div>
+                        <a href="property.html" class="btn btn-outline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <img src="https://images.unsplash.com/photo-1472224371017-08207f84fae3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                            alt="Development Land">
+                        <span class="listing-badge">For Sale</span>
+                    </div>
+                    <div class="listing-details">
+                        <div class="listing-price">$1,500,000</div>
+                        <h3 class="listing-address">200 Hillside Road, Calabasas, CA</h3>
+                        <div class="listing-features">
+                            <div class="feature">
+                                <i class="fas fa-vector-square"></i>
+                                <span>5 acres</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-mountain"></i>
+                                <span>Panoramic Views</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-home"></i>
+                                <span>Residential Zoning</span>
+                            </div>
+                        </div>
+                        <a href="property.html" class="btn btn-outline">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <a href="#" class="btn btn-outline">Previous</a>
+                <a href="#" class="btn active">1</a>
+                <a href="#" class="btn">2</a>
+                <a href="#" class="btn">3</a>
+                <a href="#" class="btn btn-outline">Next</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Prime Properties</h3>
+                    <p>Your trusted partner in luxury real estate. We connect buyers with their dream homes and help
+                        sellers achieve optimal results.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="listings.html">Properties</a></li>
+                        <li><a href="agents.html">Agents</a></li>
+                        <li><a href="contacy.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>123 Luxury Avenue, Beverly Hills, CA 90210</p>
+                    <p>(310) 555-1234</p>
+                    <p>info@primeproperties.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Prime Properties. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

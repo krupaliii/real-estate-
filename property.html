@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Villa with Ocean View | Prime Properties</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Prime<span>Properties</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="listings.html">Listings</a></li>
+                    <li><a href="agents.html">Agents</a></li>
+                    <li><a href="contacy.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="property-detail">
+        <div class="container">
+            <div class="property-gallery">
+                <div class="gallery-main">
+                    <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+                        alt="Luxury Villa">
+                </div>
+                <div class="gallery-thumb">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                        alt="Luxury Villa">
+                </div>
+                <div class="gallery-thumb">
+                    <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                        alt="Luxury Villa">
+                </div>
+                <div class="gallery-thumb">
+                    <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                        alt="Luxury Villa">
+                </div>
+                <div class="gallery-thumb">
+                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                        alt="Luxury Villa">
+                </div>
+            </div>
+
+            <div class="property-info">
+                <div class="property-header">
+                    <h2>Luxury Villa with Ocean View</h2>
+                    <div class="property-price">$2,500,000</div>
+                </div>
+
+                <div class="property-address">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>123 Coastal Drive, Malibu, CA 90265</span>
+                </div>
+
+                <div class="property-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-bed"></i>
+                        <span>4 Bedrooms</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-bath"></i>
+                        <span>3.5 Bathrooms</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-ruler-combined"></i>
+                        <span>3,200 sqft</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Built: 2018</span>
+                    </div>
+                </div>
+
+                <div class="property-description">
+                    <h3>Description</h3>
+                    <p>Stunning contemporary villa with panoramic ocean views. Features open floor plan, gourmet kitchen
+                        with high-end appliances, infinity pool overlooking the ocean, and private beach access. The
+                        property includes smart home technology throughout, solar panels, and a detached guest house.
+                    </p>
+                    <p>The main house features 4 bedrooms including a luxurious master suite with spa-like bathroom and
+                        walk-in closet. Expansive outdoor living space with covered patio, outdoor kitchen, and fire pit
+                        perfect for entertaining. Located in a prestigious neighborhood with 24/7 security.</p>
+                </div>
+
+                <div class="property-features">
+                    <h3>Features</h3>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Ocean View</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Infinity Pool</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Smart Home</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Private Beach Access</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Gourmet Kitchen</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Solar Panels</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Guest House</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Outdoor Kitchen</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="property-map">
+                    <h3>Location</h3>
+                    <div id="map"></div>
+                </div>
+            </div>
+
+            <div class="property-contact">
+                <div class="contact-form">
+                    <h3>Schedule a Viewing</h3>
+                    <form>
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Phone Number">
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Your Message" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Request Viewing</button>
+                    </form>
+                </div>
+
+                <div class="agent-info">
+                    <h3>Listing Agent</h3>
+                    <div class="agent-card">
+                        <div class="agent-image">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah Johnson">
+                        </div>
+                        <div class="agent-details">
+                            <h4>Sarah Johnson</h4>
+                            <div class="agent-meta">
+                                <span><i class="fas fa-phone"></i> (310) 555-1234</span>
+                                <span><i class="fas fa-envelope"></i> sarah@primeproperties.com</span>
+                            </div>
+                            <a href="#" class="btn btn-outline">Contact Agent</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Prime Properties</h3>
+                    <p>Your trusted partner in luxury real estate. We connect buyers with their dream homes and help
+                        sellers achieve optimal results.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="listings.html">Properties</a></li>
+                        <li><a href="agents.html">Agents</a></li>
+                        <li><a href="contacy.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>123 Luxury Avenue, Beverly Hills, CA 90210</p>
+                    <p>(310) 555-1234</p>
+                    <p>info@primeproperties.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Prime Properties. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Gallery thumbnail click handler
+        document.querySelectorAll('.gallery-thumb').forEach(thumb => {
+            thumb.addEventListener('click', function () {
+                const imgSrc = this.querySelector('img').src;
+                document.querySelector('.gallery-main img').src = imgSrc;
+            });
+        });
+    </script>
+</body>
+
+</html>
